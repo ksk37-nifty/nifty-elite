@@ -1,0 +1,7 @@
+
+
+def fetch_sentiment():
+
+    feeds = [
+        "https://www.moneycontrol.com/rss/MCtopnews.xml",
+        "https

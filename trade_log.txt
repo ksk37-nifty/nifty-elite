@@ -1,0 +1,5 @@
+2026-03-31 23:38:36.331418 | Score:1 | Internal:0.12 | PCR:1 | Sent:0.0 | FII:0 | Regime:SIDEWAYS | Momentum:WEAK / SIDEWAYS
+2026-03-31 23:45:07.908046 | Score:1 | Internal:0.12 | PCR:1 | Sent:0.0 | FII:0 | Regime:SIDEWAYS | Momentum:WEAK / SIDEWAYS
+2026-03-31 23:59:07.077195 | Score:1 | Internal:0.12 | PCR:1 | Sent:0.0 | FII:0 | Regime:SIDEWAYS | Momentum:WEAK / SIDEWAYS
+2026-04-01 00:03:10.085428 | Score:1 | Internal:0.12 | PCR:1 | Sent:0.0 | FII:0 | Regime:SIDEWAYS | Momentum:WEAK / SIDEWAYS
+2026-04-01 00:11:52.988310 | Score:1 | Internal:0.12 | PCR:1 | Sent:0.0 | FII:0 | Regime:SIDEWAYS | Momentum:WEAK / SIDEWAYS

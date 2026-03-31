@@ -1,0 +1,88 @@
+import streamlit as st
+from data import fetch_nifty, fetch_pcr, fetch_sentiment, fetch_oi_strength
+
+from data import fetch_nifty, fetch_pcr, fetch_sentiment, fetch_oi_strength
+
+st.title("📊 NIFTY Trading Dashboard")
+
+# Fetch data
+adv, dec, internal = fetch_nifty()
+
+if internal == 0:
+    internal = 0.5  # fallback neutral
+
+
+pcr = fetch_pcr()
+if pcr == 0:
+    pcr = 1
+
+sent = fetch_sentiment()
+max_call, max_put = fetch_oi_strength()
+
+# Display
+col1, col2 = st.columns(2)
+col1.metric("Advancing Stocks", adv)
+col2.metric("Declining Stocks", dec)
+
+st.metric("Internal Strength", internal)
+st.metric("PCR", pcr)
+st.metric("Sentiment Score", sent)
+
+if max_call == 0 and max_put == 0:
+    st.warning("⚠️ OI Data Not Available (NSE blocked)")
+else:
+    st.metric("Max Call OI (Resistance)", max_call)
+    st.metric("Max Put OI (Support)", max_put)
+
+# ---------------- DECISION ENGINE ----------------
+
+score = 0
+
+# PCR logic
+if pcr > 1.2:
+    score += 1
+elif pcr < 0.8:
+    score -= 1
+
+# Internal strength
+if internal < 0.3:
+    score -= 1   # too weak → bounce risk → avoid call selling
+elif internal < 0.45:
+    score += 1   # mild weakness → good for call selling
+elif internal > 0.6:
+    score -= 1   # strong market → avoid
+
+# Sentiment
+if sent < 0:
+    score += 1
+elif sent > 0:
+    score -= 1
+
+# OI logic
+if max_call != 0 and max_put != 0:
+    if max_call > max_put:
+        score += 1
+    else:
+        score -= 1
+
+confidence = abs(score)
+
+# ---------------- FINAL OUTPUT ----------------
+
+st.subheader("🎯 Trade Decision")
+
+if score >= 2:
+    st.success("✅ SELL CALL (Good Setup)")
+    st.write("Suggested: OTM Call (~₹20 premium)")
+    st.write("Stop Loss: ₹40")
+    st.write("Target: ₹5–6")
+
+elif score == 1:
+    st.warning("⚠️ SELL WITH CAUTION")
+    st.write("Reduce position size")
+
+else:
+    st.error("❌ AVOID TRADE")
+    st.write("Market not suitable for call selling")
+
+st.write(f"Confidence Score: {confidence}/4")
